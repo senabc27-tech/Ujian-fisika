@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ujian dan Hafalan Fisika XII</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.45rem;font-weight:800;margin:4px 0 10px}
+.mu{color:rgba(0,0,0,.6)}.sm{font-size:.85rem}.hide{display:none}
+nav{display:flex;gap:6px;margin-bottom:12px}
+button{font:inherit;font-weight:600;padding:10px 14px;border-radius:8px;border:2px solid #000;background:transparent;color:#000;cursor:pointer}
+button:hover{background:rgba(0,0,0,.14)}
+button.ghost,nav button{border:1px solid rgba(0,0,0,.3)}
+nav button{flex:1}nav button.on{border:2px solid #000;background:rgba(0,0,0,.14)}
+button:disabled{opacity:.4;cursor:not-allowed;background:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2px}
+.box{background:transparent;border:1px solid rgba(0,0,0,.25);border-radius:12px;padding:14px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:#fff;padding:8px 0;z-index:5}
+.qt{font-weight:600;margin-bottom:8px}
+.no{display:inline-block;min-width:2em;text-align:center;border:1px solid rgba(0,0,0,.5);border-radius:6px;padding:0 6px;margin-right:4px}
+.op{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid rgba(0,0,0,.25);border-radius:8px;margin-top:6px;cursor:pointer}
+.op:has(input:checked){border-color:#000;background:rgba(0,0,0,.14)}
+.op input{margin-top:5px;accent-color:#000}
+.o{padding:6px 10px;border:1px solid transparent;border-radius:8px;margin-top:4px}
+.o.k{background:rgba(0,0,0,.14);font-weight:700;border:2px solid #000}
+.o.k::after{content:" \2713"}
+.score{font-size:3rem;font-weight:800;line-height:1.1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1 1 auto}
+.warn{font-weight:700;min-height:1.4em;margin:8px 0 0}
+.ctl{display:flex;gap:8px;align-items:center}
+#hl.cov .it:not(.open) .k{background:transparent;font-weight:400;border:1px solid transparent}
+#hl.cov .it:not(.open) .k::after{content:""}
+#hl.cov .it:not(.open) .ak{visibility:hidden}
+#hl.cov .it{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Fisika XII: ujian dan hafalan</h1>
+<nav id="nav"><button data-t="ujian" class="on">Ujian</button><button data-t="hafal" id="th">Hafalan</button></nav>
+<p class="mu sm" id="lk"></p>
+<section id="ujian"></section>
+<section id="hafal" class="hide"></section>
+</main>
+<script>
+const RAW=`1|Alat yang digunakan untuk mengukur hambatan listrik dalam suatu rangkaian adalah...|Voltmeter|Amperemeter|Ohmmeter|Galvanometer|Termometer|C
+2|Sebuah laboratorium fisika memerlukan alat untuk mengukur arus listrik dalam suatu rangkaian. Alat yang tepat adalah...|Voltmeter|Amperemeter|Ohmmeter|Wattmeter|Termometer|B
+3|Hukum yang menyatakan bahwa jumlah arus yang masuk ke suatu titik percabangan sama dengan jumlah arus yang keluar disebut...|Hukum Ohm|Hukum Faraday|Hukum Kirchoff I|Hukum Kirchoff II|Hukum Carnot|C
+4|Diketahui sebuah rangkaian tertutup dengan tegangan 12 V dan hambatan 4 Ω. Besar arus listrik yang mengalir adalah...|2 A|3 A|4 A|6 A|8 A|B
+5|Hukum Coulomb menyatakan bahwa gaya antara dua muatan listrik sebanding dengan...|Kuadrat jarak antara kedua muatan|Kuadrat besar masing-masing muatan|Hasil kali besar masing-masing muatan|Akar kuadrat besar muatan|Kuadrat muatan|C
+6|Jika dua benda bermuatan saling tarik-menarik, kemungkinan muatan keduanya adalah...|Sama-sama positif|Sama-sama negatif|Salah satu positif, salah satu negatif|Tidak bermuatan|Salah satu bermuatan dan satunya tidak bermuatan|C
+7|Dua muatan sejenis didekatkan satu sama lain. Interaksi yang terjadi adalah...|Tarik-menarik|Tolak-menolak|Tidak ada interaksi|Terbentuk arus listrik|Satu menarik dan satunya menolak|B
+8|Faktor yang mempengaruhi kapasitas kapasitor plat sejajar adalah...|Tegangan dan hambatan|Luas plat dan jarak antar plat|Arus listrik dan hambatan|Induksi magnetik dan tegangan|Tegangan dan induksi|B
+9|Dua kapasitor masing-masing 4 μF dan 6 μF disusun seri. Kapasitansi totalnya adalah...|10 μF|2,4 μF|3,5 μF|1,5 μF|3,4 μF|B
+10|Diketahui dua resistor 5 Ω dan 10 Ω disusun seri dengan tegangan 30 V. Berapa arus yang mengalir?|1 A|2 A|3 A|4 A|5 A|B
+11|Kuat medan magnet di sekitar kawat lurus berarus sebanding dengan...|Kuadrat arus listrik|Jarak dari kawat|Hasil kali arus dengan jarak|Kebalikan dari jarak kawat|Jarak muatan|D
+12|Induksi magnet di pusat solenoida dipengaruhi oleh...|Luas solenoida|Jumlah lilitan dan kuat arus|Hambatan listrik|Panjang kawat|Tegangan listrik|B
+13|Gaya yang dialami oleh kawat berarus listrik dalam medan magnet disebut...|Gaya Lorentz|Gaya Coulomb|Gaya Gravitasi|Gaya Normal|Gaya Sentripugal|A
+14|Beda potensial antara dua titik dalam rangkaian listrik disebut...|Arus listrik|Hambatan listrik|Tegangan listrik|Kapasitansi|Daya listrik|C
+15|Arus listrik yang memiliki besar dan arah tetap disebut...|Arus bolak-balik (AC)|Arus searah (DC)|Arus induksi|Arus eddy|Arus pusar|B
+16|Urutan gelombang elektromagnetik dari frekuensi terendah ke tertinggi adalah...|Sinar gamma - sinar-X - gelombang radio|Gelombang radio - sinar-X - sinar gamma|Gelombang radio - cahaya tampak - sinar gamma|Sinar-X - gelombang radio - cahaya tampak|Gelombang radio - sinar y - sinar alfa|C
+17|Atom yang memiliki jumlah proton sama tetapi jumlah neutron berbeda disebut...|Isotop|Isobar|Isoton|Alotrop|Isotonic|A
+18|Dua pesawat luar angkasa bergerak saling mendekati dengan kecepatan masing-masing 0,6c dan 0,8c terhadap pengamat diam. Kecepatan satu pesawat relatif terhadap pesawat lainnya adalah...|0,92c|0,94c|0,96c|1,00c|0,2c|B
+19|Arah arus listrik yang mengalir pada konduktor adalah ....|searah dengan gerakan elektron|berlawanan arah dengan gerakan proton|dari potensial rendah ke potensial tinggi|dari potensial tinggi ke potensial rendah|berlawanan arah dengan medan listriknya|D
+20|Berdasarkan gambar pengukuran arus (batas ukur 100 mA, skala maks 50, jarum di 30), besar kuat arus yang terukur adalah ....|30 mA|60 mA|6 A|30 A|60 A|B
+21|Pada rangkaian seri R1 = 2 Ω, R2 = 3 Ω, R3 = 7 Ω dengan sumber tegangan 24 V, beda potensial pada hambatan 3 (R3) adalah ....|2 V|3 V|6 V|8 V|14 V|E
+22|Pada rangkaian tertutup dengan sumber 3 V dan 12 V (saling berlawanan arah loop) serta hambatan 3 Ω dan 6 Ω, kuat arus yang mengalir adalah ....|0,75 A|1,00 A|1,33 A|1,5 A|1,66 A|B
+23|Batang plastik yang digosok oleh kain wol menjadi bermuatan negatif karena ....|elektron batang plastik menuju ke kain wol|batang plastik kekurangan elektron|kain wol kelebihan elektron|elektron kain wol menuju batang plastik|elektron batang plastik menuju ke tanah|D
+24|Besar gaya coulomb antara dua benda yang bermuatan sebanding dengan ....|jarak kedua benda|muatan masing-masing benda|kuadrat jarak ke-2 muatan|selisih kedua muatan|massa kedua muatan|B
+25|Dua muatan q1 dan q2 berjarak r, gaya tarik menarik antara muatan itu sebesar F. Jika jarak antara muatan itu dijadikan 2r, maka gaya tarikannya menjadi ....|1/4 F|1/2 F|F|2F|4F|A
+26|Dua partikel A dan B masing-masing bermuatan 20 nC dan 40 nC. Jarak partikel A dan B 6 m. Jika partikel C yang memiliki muatan 2 nC terletak di antara A dan B, dan berjarak 2 m dari partikel A, maka gaya Coulomb pada partikel C adalah ....|4,5 x 10^-6 N|4,5 x 10^-7 N|4,5 x 10^-8 N|4,5 x 10^-9 N|4,5 x 10^-10 N|C
+27|Dua buah muatan listrik (+4 μC di A dan +16 μC di B) diletakkan terpisah sejauh 30 cm. Kuat medan listrik nol terletak pada titik yang berjarak ....|10 cm di kiri B|10 cm di kanan A|10 cm di kiri A|30 cm di kanan B|30 cm di kiri A|B
+28|Data 5 macam kapasitor keping sejajar: C1 (A, 2d, k=1), C2 (2A, 2d, k=1), C3 (2A, d, k=3), C4 (A, 2d, k=3), C5 (2A, 0,5d, k=3). Yang memiliki kapasitas terbesar adalah ....|C1|C2|C3|C4|C5|E
+30|Rangkaian seri kapasitor C1 = 3 μF dan C2 = 6 μF dihubungkan ke sumber 6 V. Energi yang tersimpan dalam kapasitor C1 adalah ....|18.10^-2 J|20.10^-2 J|24.10^-2 J|30.10^-2 J|36.10^-2 J|C
+31|Ilmuwan yang pertama kali membuktikan bahwa arus listrik dapat menimbulkan medan magnet adalah ....|Gilbert|Savart|Ampere|Oersted|Lorentz|D
+32|Faktor-faktor: (1) Luas penampang kawat, (2) Arus yang mengalir dalam kawat, (3) Permeabilitas ruang hampa, (4) Konduktivitas suatu kawat. Faktor yang mempengaruhi besarnya induksi magnetik pada kawat penghantar terdapat pada nomor ....|(1) dan (2)|(1) dan (3)|(2) dan (3)|(2) dan (4)|(3) dan (4)|C
+33|Kawat melingkar berarus di titik pusat P|6πx10^-5 Tesla|πx10^-7 Tesla|4πx10^-5 Tesla|4πx10^-7 Tesla|7πx10^-7 Tesla|D
+36|Sebuah partikel bermuatan 1 μC bergerak di titik A dengan kecepatan v = 2 x 10^4 m/s memasuki medan magnet homogen B = 0,5 x 10^-2 T secara tegak lurus. Besar gaya Lorentz yang dialami adalah ....|5 x 10^-4 N|4 x 10^-4 N|3 x 10^-4 N|2 x 10^-4 N|1 x 10^-4 N|E
+37|Prinsip kerja peralatan berikut yang tidak menerapkan gaya magnetik adalah ....|motor listrik|galvanometer|amperemeter|dinamo|voltmeter|D
+38|Arah jarum galvanometer saat kutub utara magnet dimasukkan lalu dikeluarkan dari kumparan|ke kanan kemudian diam|ke kiri kemudian diam|ke kanan, ke kiri, kemudian berhenti|ke kanan, kemudian ke kiri|ke kiri ke kanan kemudian berhenti|D
+39|Faktor yang memengaruhi besar GGL induksi (jumlah lilitan, kekuatan fluks, kecepatan relatif magnet)|(1), (2) dan (3)|(1), (2) dan (4)|(1), (3) dan (4)|(2), (3) dan (4)|(1), (2), (3), dan (4)|A
+40|Tegangan induksi pada kawat bergerak 10 cm (B = 10 T, v = 2 m/s)|1 V|2 V|3 V|4 V|5 V|B
+41|Fungsi sebuah trafo|menaikkan dan menurunkan tegangan listrik searah|menaikkan dan menurunkan tegangan listrik bolakbalik|menaikkan dan menurunkan daya listrik|menaikkan dan menurunkan energi listrik|mengubah tegangan searah menjadi tegangan bolakbalik|B
+42|Efisiensi transformator (Vp = 220 V, Ip = 0,1 A, Vs = 22 V, Is = 0,6 A)|60 %|65 %|70 %|80 %|85 %|A
+43|Arti efisiensi transformator sebesar 50 %|tegangan sekunder menjadi setengah tegangan primer|arus sekunder menjadi setengah arus primer|daya sekunder menjadi setengah primer|lilitan sekunder adalah setengah lilit primer|semua pernyataan salah|C
+44|Tegangan maksimum dan frekuensi dari V = 311 sin 100πt volt|311 volt dan 50 Hz|220 volt dan 60 Hz|220 volt dan 50 Hz|311 volt dan 60 Hz|270 volt dan 50 Hz|A
+46|Manfaat sinar infra merah dalam kehidupan sehari-hari|remote kontrol|microwave|pemancar radio|spektroskopi|difraktometer sinar X|A
+47|Bahaya sinar γ pada makhluk hidup|kanker tulang|kebakaran hutan|pemanasan sel|pemanasan global|fermentasi pada klorofil|A
+48|Sifat aliran arus listrik yang paling tepat|2) saja|2) dan 3) saja|1) dan 2) saja|1) dan 3) saja|1), 2), dan 3)|E
+49|Energi listrik pada konduktor (I = 2 A, R = 0,5 Ω, t = 1 s)|10 Joule|5 Joule|3 Joule|2 Joule|1 Joule|D`;
+const $=s=>document.querySelector(s),L="ABCDE";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/\^(-?\d+)/g,"<sup>$1</sup>");
+const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{n:+p[0],q:p[1],o:p.slice(2,7),a:L.indexOf(p[7])}});
+const P=[];
+let ans={},done=false,res=null,warn=false,order=Q.map(x=>x.n);
+function ld(){try{ans=JSON.parse(localStorage.getItem("fz_a")||"{}");done=localStorage.getItem("fz_d")==="1";res=JSON.parse(localStorage.getItem("fz_r")||"null")}catch(e){ans={};res=null}}
+function sv(){try{localStorage.setItem("fz_a",JSON.stringify(ans));localStorage.setItem("fz_d",done?"1":"0");localStorage.setItem("fz_r",JSON.stringify(res))}catch(e){}}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function ujian(){const el=$("#ujian");
+if(res){el.innerHTML=`<div class="box"><div class="score">${res.s}</div><p>Benar ${res.b} dari ${res.t} soal. Skor = benar × 100 ÷ ${res.t}.</p><p class="sm mu">Nomor yang salah: ${res.w.length?res.w.join(", "):"tidak ada"}</p><div class="row"><button onclick="tab('hafal')">Buka hafalan</button><button class="ghost" onclick="again()">Ulangi ujian</button></div></div>`;return}
+el.innerHTML=`<div class="top"><b id="cnt"></b><button class="ghost" onclick="order=shuf(order);ujian()">Acak urutan</button></div>`+
+order.map(n=>{const x=Q.find(y=>y.n===n);return `<div class="box"><div class="qt"><span class="no">${x.n}</span> ${esc(x.q)}</div>${x.o.map((t,i)=>`<label class="op"><input type="radio" name="q${x.n}" value="${i}" ${ans[x.n]===i?"checked":""}><span><b>${L[i]}.</b> ${esc(t)}</span></label>`).join("")}</div>`}).join("")+
+`<button style="width:100%" onclick="kirim()">Kirim semua jawaban</button><p class="warn" id="wn" role="alert"></p>`;cnt()}
+function cnt(){const c=$("#cnt");if(c)c.textContent=`Terjawab ${Object.keys(ans).length} dari ${Q.length}`}
+function kirim(){const k=Q.length-Object.keys(ans).length;
+if(k>0&&!warn){warn=true;$("#wn").textContent=`Masih ${k} soal belum dijawab. Tekan kirim sekali lagi untuk tetap mengirim.`;return}
+const w=Q.filter(x=>ans[x.n]!==x.a).map(x=>x.n),b=Q.length-w.length;
+res={b,t:Q.length,w,s:Math.round(b*1000/Q.length)/10};done=true;warn=false;sv();ujian();unlock();window.scrollTo(0,0)}
+function again(){ans={};res=null;warn=false;order=Q.map(x=>x.n);sv();ujian()}
+function hafal(){let h=`<div class="box"><label class="ctl"><input type="checkbox" id="cv"> Tutup kunci, ketuk soal untuk membuka</label></div><div id="hl">`;
+for(let n=1;n<=50;n++){const x=Q.find(y=>y.n===n),p=P.find(y=>y.n===n);
+if(x)h+=`<div class="it box"><div class="qt"><span class="no">${n}</span> ${esc(x.q)}</div>${x.o.map((t,i)=>`<div class="o${i===x.a?" k":""}"><b>${L[i]}.</b> ${esc(t)}</div>`).join("")}</div>`;
+else if(p)h+=`<div class="it box"><div class="qt"><span class="no">${n}</span> ${esc(p.q)}</div><div class="o k ak"><b>Kunci:</b> ${esc(p.a)}</div><div class="sm mu">Pilihan lengkap soal ini belum ada.</div></div>`;
+else h+=`<div class="it box mu"><span class="no">${n}</span> Soal belum diisi.</div>`}
+$("#hafal").innerHTML=h+"</div>"}
+function unlock(){$("#th").disabled=!done;$("#lk").textContent=done?"":"Halaman hafalan terbuka setelah kamu mengirim ujian pertama."}
+function tab(t){if(t==="hafal"&&!done)return;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+["ujian","hafal"].forEach(s=>$("#"+s).classList.toggle("hide",s!==t));window.scrollTo(0,0)}
+$("#nav").onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
+document.addEventListener("change",e=>{const t=e.target;
+if(t.type==="radio"&&t.name[0]==="q"){ans[t.name.slice(1)]=+t.value;sv();cnt()}
+if(t.id==="cv")$("#hl").classList.toggle("cov",t.checked)});
+document.addEventListener("click",e=>{const it=e.target.closest(".it"),h=$("#hl");if(it&&h&&h.classList.contains("cov"))it.classList.toggle("open")});
+ld();ujian();hafal();unlock();
+</script>
+</body>
+</html>
